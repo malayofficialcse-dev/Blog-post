@@ -1,22 +1,33 @@
 import Link from "next/link";
+import { ArrowRight, BookOpen } from "lucide-react";
 
 export default function BlogCard({ blog }) {
   return (
-    <div className="glass p-6 rounded-2xl card-hover relative overflow-hidden group">
-      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-        </svg>
+    <div className="glass p-1 rounded-3xl card-hover group h-full">
+      <div className="relative h-48 w-full bg-muted/20 rounded-2xl overflow-hidden mb-4 border border-border/50">
+         {/* Placeholder for future images */}
+         <div className="absolute inset-0 flex items-center justify-center opacity-20 transition-transform group-hover:scale-110 duration-500">
+            <BookOpen size={64} />
+         </div>
+         <div className="absolute top-4 left-4">
+            <span className="badge">{blog.category || "General"}</span>
+         </div>
       </div>
-      <h2 className="text-2xl font-bold mb-3">{blog.title}</h2>
-      <p className="text-muted line-clamp-2 mb-6">{blog.content}</p>
-      <Link 
-        href={`/blog/${blog.slug}`} 
-        className="text-primary font-semibold flex items-center gap-1 hover:gap-2 transition-all"
-      >
-        Read More <span>→</span>
-      </Link>
+      
+      <div className="p-5 pt-0 space-y-4">
+        <div className="space-y-2">
+           <h2 className="text-2xl font-bold group-hover:text-primary transition-colors line-clamp-2 min-h-[4rem]">{blog.title}</h2>
+           <p className="text-muted-foreground text-sm line-clamp-2 min-h-[2.5rem]">{blog.description || blog.content}</p>
+        </div>
+        
+        <Link 
+          href={`/blog/${blog.slug}`} 
+          className="btn-primary w-full justify-center group/btn"
+        >
+          <span>Read Insight</span>
+          <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
+        </Link>
+      </div>
     </div>
   );
 }
